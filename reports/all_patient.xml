@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom Header & Footer -->
+    <template id="weblearns_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company">
+            <!-- Multicompany -->
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+        <div class="header">
+            <div class="text-center" style="border-bottom: 1px solid black;">
+                <div class="row">
+                    <div class="col-3 mb4">
+                        <img alt="img" t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height:90px;"/>
+                    </div>
+                    <div class="col-9">
+                        <span t-if="company.company_details" t-field="company.company_details" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="article o_report_layout_standard">
+            <t t-out="0" />
+        </div>
+        <div class="footer o_standard_footer">
+            <div class="text-center" style="border-top: 1px solid black;">
+                <!-- <div class="col-4">
+                    <span t-field="company.email" />
+                </div>
+                <div class="col-4">
+                    <span t-field="company.phone" /> <br/>
+                    <span t-field="company.mobile" />
+                </div>
+                <div class="col-4">
+                    <span t-field="company.website" />
+                </div> -->
+                <ul class="list-inline mb4">
+                    <span t-field="company.report_footer" />
+                </ul>
+                <br/>
+                <p>Page <span class="page"/> / <span class="topage"/></p>
+                <p t-out="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%y %H:%M')" />
+            </div>
+        </div>
+    </template>
+
+
+    <template id="report_cancel">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <div class="text-center">
+                        <h2>Patients</h2>
+                    </div>
+                    <br/>
+                    <table class="table table-bordered mt32">
+                        <thead>
+                            <tr>
+                                <th name="the_name" class="text-left">
+                                    <span>Patient Name</span>
+                                </th>
+                                <th name="the_gender" class="text-left">
+                                    <span>Gender</span>
+                                </th>
+                                <th name="the_age" class="text-left">
+                                    <span>Age</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <t t-foreach="docs" t-as="line">
+                            <tr>
+                                <td>
+                                    <span t-field="line.name"/>
+                                </td>
+                                <td>
+                                    <span t-field="line.cancel_date"/>
+                                </td>
+                                <td>
+                                    <span t-field="line.reason"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

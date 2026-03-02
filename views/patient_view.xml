@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="patient_kanban" model="ir.ui.view">
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="image"/>
+                <field name="date_of_birth"/>
+                <field name="age"/>
+                <field name="phone"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record has_image_fill o_hospital_patient_kanban">
+                            <t t-if="record.image.raw_value">
+                                <div class="kanban_image fill_left d-none d-md-block"
+                                     t-att-style="'background-image:url(/web/image/hospital.patient/image/' + record.id.raw_value + ')'"/>
+                            </t>
+                            <t t-else="">
+                                <img class="oe_kanban_image" alt="Avatar" t-att-src="'/base/static/img/avatar.png'"/>
+                            </t>
+                            <div class="oe_kanban_details">
+                                <div class="oe_kanban_record_title">
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                                <div class="oe_kanban_tags_section"/>
+                                <ul>
+                                    <li>Age :
+                                        <field name="age"/>
+                                    </li>
+                                    <li>Date Of Birth :
+                                        <field name="date_of_birth"/>
+                                    </li>
+                                    <li>Phone :
+                                        <field name="phone"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="view_patient_tree" model="ir.ui.view">
+        <field name="name">hospital.patient.tree</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <!--Hide Download Excel-->
+            <!--<tree string="Patient" export_xlsx="0">-->
+            <tree string="Patient">
+                <field name="name"/>
+                <field name="age" avg="Average Age"/>
+                <field name="gender"/>
+                <field name="doctor_id"/>
+                <field name="appointment_count" sum="Total Appointment"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <!--<form string="Patient" create="0" delete="0" edit="0" copy="0">-->
+            <form string="Patient">
+                <header>
+                    <button name="%(hospital_management_system.action_create_appointment)d" string="Create Appointment"
+                            type="action" class="oe_highlight"/>
+                    <button name="print_report_patient_card" string="Print Patient" type="object" class="oe_highlight"/>
+                    <button name="get_patients" string="Call Get Patients" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_view_appointments"
+                                string="Appointments" type="object" icon="fa-bars">
+                            <field name="appointment_count" widget="statinfo" string="Appointments"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-info text-center o_form_header"
+                         attrs="{'invisible': [('is_birthday', '=', False)]}"
+                         role="alert">
+                        <a class="close" data-dismiss="alert" href="#">x</a>
+                        <div>
+                            <strong>Today is Birthday</strong>
+                        </div>
+                        <div>Wish
+                            <field name="name" readonly="1"/>
+                        </div>
+                    </div>
+
+
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="ref" class="oe_secondary" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <label for="name" class="oe_edit_only" string="Name"/>
+                            <field name="name"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="gender" widget="radio" invisible="context.get('hide_gender')"/>
+                        </group>
+                        <group>
+                            <field name="date_of_birth"/>
+                            <field name="age"/>
+                            <field name="active" invisible="1"/>
+                            <field name="appointment_id"/>
+                            <field name="is_birthday" invisible="1"/>
+                            <!-- widget="many2many_checkboxes" -->
+                            <field name="patient_tags_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color'}"/>
+                            <field name="doctor_id"/>
+                        </group>
+                    </group>
+                    <group string="Other Information">
+                        <group>
+                            <field name="parent"
+                                   attrs="{'invisible': ['|',('age', '&gt;=', 18), ('gender', '=', 'male')]}"/>
+                            <field name="marital_status" attrs="{'invisible': [('age', '&lt;=', 18)]}"/>
+                            <field name="partner_name"
+                                   attrs="{'readonly': [('marital_status', '>', 'single')], 'required': [('marital_status', '=', 'married')]}"/>
+                        </group>
+                        <group>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="website" widget="url"/>
+                        </group>
+
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_patient_search" model="ir.ui.view">
+        <field name="name">hospital.patient.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <search string="Patient">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self),('ref', 'ilike', self)]"/>
+                <field name="ref"/>
+                <field name="age"/>
+                <field name="gender" invisible="context.get('hide_gender')"/>
+                <filter string="Male" name="filter_male" domain="[('gender', '=', 'male')]"/>
+                <filter string="Female" name="filter_female" domain="[('gender', '=', 'female')]"/>
+                <!--                <separator/>-->
+                <!--                <filter string="Kidz" name="filter_kidz" domain="[('age', '&lt;=', 5)]"/>-->
+                <separator/>
+                <filter string="Archived" name="filter_Archived" domain="[('active', '=', False)]"/>
+                <group string="Group By">
+                    <filter string="Gender" name="group_by_gender" context="{'group_by': 'gender'}"/>
+                </group>
+                <searchpanel>
+                    <field name="gender" icon="fa-users" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_hospital_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="context">{'search_default_group_by_gender': 1, 'search_default_filter_male': 1}</field>
+
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first patient
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_patient"
+              name="Patients"
+              action="action_hospital_patient"
+              parent="menu_patient_master"
+              sequence="0"/>
+
+
+</odoo>

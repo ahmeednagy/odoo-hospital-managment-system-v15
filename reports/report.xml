@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <report
+                id="report_patient_card"
+                name="hospital_management_system.report_patient"
+                file="hospital_management_system.report_patient"
+                string="Patient Card"
+                model="hospital.patient"
+                report_type="qweb-pdf"
+        />
+
+        <report
+                id="report_patient_card_image"
+                name="hospital_management_system.report_patient_image"
+                file="hospital_management_system.report_patient_image"
+                string="Patient Card (IMAGE)"
+                model="hospital.patient"
+                report_type="qweb-pdf"
+        />
+
+        <report
+                id="report_appointment_patient"
+                name="hospital_management_system.report_appointment"
+                file="hospital_management_system.report_appointment"
+                string="Patient Card"
+                model="hospital.appointment"
+                report_type="qweb-pdf"
+        />
+
+        <report
+                id="report_cancel_appointment"
+                name="hospital_management_system.report_cancel_appointment"
+                file="hospital_management_system.report_cancel_appointment"
+                string="Cancel Appointment"
+                model="cancel.appointment.wizard"
+                report_type="qweb-pdf"
+        />
+
+    </data>
+</odoo>

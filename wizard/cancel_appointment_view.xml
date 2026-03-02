@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_cancel_appointment_form" model="ir.ui.view">
+        <field name="name">cancel.appointment.form</field>
+        <field name="model">cancel.appointment.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="appointment_id" invisible="context.get('hide_appointment')"/>
+                            <field name="reason"/>
+                        </group>
+                        <group>
+                            <field name="cancel_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_cancel" type="object"
+                            string="Cancel Appointment" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" data-hotkey="z" string="Discard"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_cancel_appointment" model="ir.actions.act_window">
+        <field name="name">Cancel Appointment</field>
+        <field name="res_model">cancel.appointment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="menu_cancel_appointment"
+              name="Cancellation"
+              action="action_cancel_appointment"
+              parent="hospital_management_system.menu_appointment_master"
+              sequence="0"/>
+
+
+</odoo>

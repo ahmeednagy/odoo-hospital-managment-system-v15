@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_create_appointment_form" model="ir.ui.view">
+        <field name="name">create.appointment.form</field>
+        <field name="model">create.appointment.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patient_id"/>
+                            <field name="appointment_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="print_report_create_appointment" string="Print" type="object" class="oe_highlight"/>
+                    <button name="create_patient" string="Create Appointment" type="object" class="btn-primary"/>
+                    <button name="delete_patient" string="Delete Patient" type="object" class="btn-primary"/>
+                    <button special="cancel" data-hotkey="z" string="Discard"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_create_appointment" model="ir.actions.act_window">
+        <field name="name">create Appointment</field>
+        <field name="res_model">create.appointment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_patient_id': active_id}</field>
+    </record>
+
+
+<!--    <menuitem id="menu_create_appointment"-->
+<!--              name="Create Appointment"-->
+<!--              action="action_create_appointment"-->
+<!--              parent="menu_hospital_root"-->
+<!--              sequence="0"/>-->
+
+
+</odoo>

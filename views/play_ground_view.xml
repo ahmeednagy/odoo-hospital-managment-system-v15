@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="view_play_ground_form" model="ir.ui.view">
+        <field name="name">play.ground.form</field>
+        <field name="model">play.ground</field>
+        <field name="arch" type="xml">
+            <form string="Patient">
+                <sheet>
+                        <group>
+                            <field name="model_id"/>
+                        </group>
+                        <group>
+                            <field name="code" widget="ace" options="{'mode': 'python'}"/>
+                        </group>
+                        <group>
+                            <button name="action_execute" string="Execute" type="object" class="btn-primary"/>
+                        </group>
+                        <group>
+                            <field name="result"/>
+                        </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_play_ground" model="ir.actions.act_window">
+        <field name="name">Play Ground</field>
+        <field name="res_model">play.ground</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+    </record>
+
+
+    <menuitem id="menu_technical" name="Technical" sequence="110">
+        <menuitem id="menu_play_ground1" name="Play Ground1" sequence="10">
+                    <menuitem id="menu_play_ground2" name="Play Ground2" action="action_play_ground" sequence="11"/>
+        </menuitem>
+    </menuitem>
+
+
+
+
+
+
+</odoo>

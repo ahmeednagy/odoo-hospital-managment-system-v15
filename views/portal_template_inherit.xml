@@ -1,0 +1,383 @@
+<odoo>
+    <template id="portal_my_home" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/create/patient</t>
+                <t t-set="title">Create Patient</t>
+            </t>
+
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/my/patients</t>
+                <t t-set="title">Appointment</t>
+                <t t-set="placeholder_count" t-value="'patient_appointment_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'hospital_patient_list'" class="breadcrumb-item">Patients</li>
+            <li t-if="page_name == 'create_patient'" class="breadcrumb-item">Create Patient</li>
+            <li t-if="page_name == 'hospital_patient_form'" class="breadcrumb-item">
+                <a href="/my/patients">
+                    Patients / <t t-out="patient.name"/>
+                </a>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="create_patient">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+
+                <!-- Success Message -->
+                <t t-if="success">
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fa fa-check-circle"></i> <t t-out="success"/>
+                        <button type="button" class="close" data-dismiss="alert">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </t>
+
+                <form method="post" action="/create/patient" id="patientForm">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+
+                    <!-- School Field -->
+                    <!--                    <div class="form-group row">-->
+                    <!--                        <label class="col-sm-2 col-form-label" for="school">School</label>-->
+                    <!--                        <div class="col-sm-10">-->
+                    <!--                            <select name="school" id="school" class="form-control">-->
+                    <!--                                <option>Selection School</option>-->
+                    <!--                                <t t-foreach="schools" t-as="school">-->
+                    <!--                                    <option t-att-value="school.id">-->
+                    <!--                                        <t t-out="school.name"/>-->
+                    <!--                                    </option>-->
+                    <!--                                </t>-->
+                    <!--                            </select>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+
+
+                    <!-- Name Field -->
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="name">Name</label>
+                        <div class="col-sm-10">
+                            <input type="text"
+                                   name="name"
+                                   id="name"
+                                   class="form-control"
+                                   t-att-class="'form-control is-invalid' if errors and errors.get('name') else 'form-control'"
+                                   placeholder="Enter Patient Name"
+                                   t-att-value="kw.get('name', '')"
+                            />
+
+                            <!-- ✅ Error Message للـ Name -->
+                            <t t-if="form_submitted and error_list and 'name is required' in error_list">
+                                <div class="alert alert-danger mt-2">
+                                    Name is required!
+                                </div>
+                            </t>
+
+                        </div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="email">Email</label>
+                        <div class="col-sm-10">
+                            <input type="email"
+                                   name="email"
+                                   id="email"
+                                   class="form-control"
+                                   t-att-class="'form-control is-invalid' if errors and errors.get('email') else 'form-control'"
+                                   placeholder="Enter Email"
+                                   t-att-value="kw.get('email', '')"/>
+
+                            <t t-if="form_submitted and error_list and 'email is required' in error_list">
+                                <div class="alert alert-danger mt-2">
+                                    Email is required!
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Phone Field -->
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="phone">Phone</label>
+                        <div class="col-sm-10">
+                            <input type="tel"
+                                   name="phone"
+                                   id="phone"
+                                   class="form-control"
+                                   t-att-class="'form-control is-invalid' if errors and errors.get('phone') else 'form-control'"
+                                   placeholder="Enter Phone"
+                                   t-att-value="kw.get('phone', '')"/>
+
+                            <t t-if="form_submitted and error_list and 'phone is required' in error_list">
+                                <div class="alert alert-danger mt-2">
+                                    Phone is required!
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Age Field -->
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="age">Age</label>
+                        <div class="col-sm-10">
+                            <input type="number"
+                                   name="age"
+                                   id="age"
+                                   class="form-control"
+                                   t-att-class="'form-control is-invalid' if errors and errors.get('age') else 'form-control'"
+                                   placeholder="Enter Age"
+                                   t-att-value="kw.get('age', '')"/>
+
+                            <t t-if="form_submitted and error_list and 'age is required' in error_list">
+                                <div class="alert alert-danger mt-2">
+                                    Age is required!
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Gender Field -->
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="gender">Gender</label>
+                        <div class="col-sm-10">
+                            <select name="gender"
+                                    id="gender"
+                                    class="form-control"
+                                    t-att-class="'form-control is-invalid' if errors and errors.get('gender') else 'form-control'">
+                                <option value="">Select Gender</option>
+                                <option value="male" t-att-selected="'selected' if kw.get('gender') == 'male' else None">Male</option>
+                                <option value="female" t-att-selected="'selected' if kw.get('gender') == 'female' else None">Female</option>
+                            </select>
+
+                            <t t-if="form_submitted and error_list and 'gender is required' in error_list">
+                                <div class="alert alert-danger mt-2">
+                                    Gender is required!
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-group row">
+                        <div class="col-sm-10 offset-sm-2">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fa fa-save"></i> Create Patient
+                            </button>
+                            <a href="/my/patients" class="btn btn-secondary">
+                                <i class="fa fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </t>
+        </t>
+    </template>
+
+    <template id="patient_list_view_portal">
+        <t t-call="portal.portal_layout">
+
+            <!--This <t> to display sorting-->
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">patient</t>
+            </t>
+
+            <t t-call="portal.portal_table">
+                <t t-foreach="group_patient" t-as="patients">
+                    <thead>
+                        <tr t-if="groupby in ('gender', 'appointment_id')">
+                            <th class="text-center" t-if="groupby == 'gender'" colspan="7">
+                                <em class="text-muted">
+                                    Gender: <strong t-out="patients.get('gender', 'Unknown')"/>
+                                </em>
+                            </th>
+
+                            <th class="text-center" t-if="groupby == 'appointment_id'" colspan="7">
+                                <em class="text-muted">
+                                    Appointment:
+                                    <strong>
+                                        <t t-if="patients.get('appointment_id')">
+                                            <t t-out="patients['appointment_id'].name"/>
+                                        </t>
+                                        <t t-else="">No Appointment</t>
+                                    </strong>
+                                </em>
+                            </th>
+
+                        </tr>
+                        <tr class="active">
+                            <th class="text-center">ID</th>
+                            <th class="text-center">Photo</th>
+                            <th class="text-center">Name</th>
+                            <th class="text-center" t-if="groupby != 'gender'">Gender</th>
+                            <th class="text-center" t-if="groupby != 'appointment_id'">Booking Date</th>
+                            <th class="text-center">Age</th>
+                            <th class="text-center">Appointment Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="patients['patients']" t-as="patient">
+                            <tr>
+                                <td class="text-center">
+                                    <a t-attf-href="/my/patients/#{patient.id}">
+                                        <t t-out="patient.id"/>
+                                    </a>
+                                </td>
+
+                                <td class="text-center">
+                                    <t t-if="patient.image">
+                                        <img t-attf-src="data:image/png;base64,{{patient.image}}" alt="avatar"
+                                             class="rounded-circle img-fluid" style="width: 60px;height: 60px"/>
+                                    </t>
+                                    <t t-else="">
+                                        <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava3.webp" alt="avatar"
+                                             class="rounded-circle img-fluid" style="width: 60px;height: 60px"/>
+                                    </t>
+
+                                </td>
+
+                                <!-- Column link to open patient_id form -->
+                                <td class="text-center">
+                                    <a t-attf-href="/my/patients/#{patient.id}">
+                                        <t t-out="patient.name"/>
+                                    </a>
+                                </td>
+
+                                <td class="text-center" t-if="groupby != 'gender'">
+                                    <t t-out="patient.gender"/>
+                                </td>
+
+
+
+                                <td class="text-center" t-if="groupby != 'appointment_id'">
+                                    <t t-if="patient['appointment_id']">
+                                        <t t-out="patient['appointment_id'].booking_date"/>
+                                    </t>
+                                </td>
+
+                                <td class="text-center">
+                                    <t t-out="patient.age"/>
+                                </td>
+
+                                <td class="text-center">
+                                    <t t-out="patient.appointment_count"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="patient_form_view_portal" inherit_id="portal.portal_sidebar">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <t t-if="page_name == 'hospital_patient_form'">
+                <section style="background-color: #eee;">
+                    <div class="container py-5">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="card mb-4">
+                                    <div class="card-body text-center">
+                                        <t t-if="patient.image">
+                                            <img t-attf-src="data:image/png;base64,{{patient.image}}" alt="avatar"
+                                                 class="rounded-circle img-fluid" style="width: 150px;"/>
+                                        </t>
+                                        <t t-else="">
+                                            <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava3.webp" alt="avatar"
+                                                 class="rounded-circle img-fluid" style="width: 150px;"/>
+                                        </t>
+                                        <!--                                        <a t-attf-href="/my/patients/print/{{patient.id}}" class="fa fa-download my-3">Download</a>-->
+                                        <h5 class="my-3"><t t-out="patient.name"/> </h5>
+                                        <p class="text-muted mb-1"><t t-out="patient.phone"/></p>
+                                        <p class="text-muted mb-4"><t t-out="patient.email"/></p>
+                                        <div class="d-flex justify-content-center mb-2">
+                                            <button  type="button" class="btn btn-primary">Follow</button>
+                                            <button  type="button" class="btn btn-outline-primary ms-1">Message</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-8">
+                                <div class="card mb-4">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">Full Name</p>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <p class="text-muted mb-0"><t t-out="patient.name"/></p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">Email</p>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <p class="text-muted mb-0"><t t-out="patient.email"/></p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">Phone</p>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <p class="text-muted mb-0"><t t-out="patient.phone"/></p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">Mobile</p>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <p class="text-muted mb-0"><t t-out="patient.phone"/></p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">Address</p>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <p class="text-muted mb-0"><t t-out="patient.email"/></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--This Div work to add chatter in portal-->
+                    <div class="container py-5">
+                        <h1>Chatter Feature</h1>
+                        <t t-call="portal.message_thread">
+                            <t t-set="object" t-value="patient"/>
+                        </t>
+                    </div>
+
+
+                </section>
+
+
+
+                <!--                <p t-out="patient.name"/>-->
+                <!--                <p t-out="patient.ref"/>-->
+                <!--                <p t-out="patient.date_of_birth"/>-->
+                <!--                <p t-out="patient.age"/>-->
+            </t>
+
+        </xpath>
+    </template>
+
+</odoo>

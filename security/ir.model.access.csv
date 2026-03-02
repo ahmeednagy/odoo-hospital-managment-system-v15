@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+hospital_patient,hospital.patient,model_hospital_patient,base.group_user,1,1,1,1
+hospital.appointment,hospital.appointment,model_hospital_appointment,base.group_user,1,1,1,1
+hospital_operation,hospital.operation,model_hospital_operation,base.group_user,1,1,1,1
+hospital_patient_tag,hospital.patient.tag,model_hospital_patient_tag,base.group_user,1,1,1,1
+hospital_pharmacy,hospital.pharmacy,model_hospital_pharmacy,base.group_user,1,1,1,1
+create_appointment_wizard,create.appointment.wizard,model_create_appointment_wizard,base.group_user,1,1,1,1
+cancel_appointment_wizard,cancel.appointment.wizard,model_cancel_appointment_wizard,base.group_user,1,1,1,1
