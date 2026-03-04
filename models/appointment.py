@@ -37,7 +37,24 @@ class HospitalAppointment(models.Model):
     @api.model
     def create(self, vals):
         vals['ref'] = self.env['ir.sequence'].next_by_code('hospital.appointment')
-        return super(HospitalAppointment, self).create(vals)
+        res = super(HospitalAppointment, self).create(vals)
+
+        sl_no = 0
+        for line in res.pharmacy_ids:
+            sl_no += 1
+            lines.sl_no = sl_no
+        return res
+
+    def write(self):
+        res = super(HospitalAppointment, self).write(vals)
+        
+        sl_no = 0
+        for line in res.pharmacy_ids:
+            sl_no += 1
+            lines.sl_no = sl_no
+            
+        return res
+        
 
     def unlink(self):
         for rec in self:
