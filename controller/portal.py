@@ -34,7 +34,7 @@ class AppointmentPortal(CustomerPortal):
                 error_list.append('age is required')
             if not kw.get('gender'):
                 error_list.append('gender is required')
-            print('error_list ===>', error_list)  # ← ضيف السطر ده
+            print('error_list ===>', error_list)
 
             if not error_list:
                 request.env['hospital.patient'].create({'name': kw.get('name'),
